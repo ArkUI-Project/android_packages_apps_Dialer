@@ -22,6 +22,7 @@ import android.app.KeyguardManager;
 import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Insets;
 import android.database.ContentObserver;
 import android.database.Cursor;
 import android.net.Uri;
@@ -39,6 +40,7 @@ import android.text.method.LinkMovementMethod;
 import android.view.ActionMode;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -175,7 +177,24 @@ public class OldMainActivityPeer implements MainActivityPeer, FragmentUtilListen
     initLayout(savedInstanceState);
     SmartDialPrefix.initializeNanpSettings(activity);
 
-    activity.setupInsets(activity.findViewById(R.id.root_layout));
+    setupMainInsets();
+  }
+
+  private void setupMainInsets() {
+    View root = activity.findViewById(R.id.root_layout);
+    View bottomNavHost = activity.findViewById(R.id.bottom_nav_host);
+    View dialpadContainer = activity.findViewById(R.id.dialpad_fragment_container);
+    View activityOverlay = activity.findViewById(R.id.activity_overlay);
+    root.setOnApplyWindowInsetsListener((view, insets) -> {
+      Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+      view.setPadding(bars.left, bars.top, bars.right, 0);
+      // Include the gesture area in the tab background without lowering the buttons.
+      bottomNav.setPadding(0, 0, 0, bars.bottom);
+      bottomNavHost.setMinimumHeight(bars.bottom);
+      dialpadContainer.setPadding(0, 0, 0, bars.bottom);
+      activityOverlay.setPadding(0, 0, 0, bars.bottom);
+      return WindowInsets.CONSUMED;
+    });
   }
 
   /** should be called before {@link AppCompatActivity#setContentView(int)}. */

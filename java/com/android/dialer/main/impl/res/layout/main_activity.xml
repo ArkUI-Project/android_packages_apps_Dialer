@@ -32,7 +32,7 @@
       android:layout_width="match_parent"
       android:layout_height="match_parent"
       android:layout_below="@+id/toolbar"
-      android:layout_above="@+id/bottom_nav_bar">
+      android:layout_above="@+id/bottom_nav_host">
 
     <!-- Holds SpeedDial, Call Log, Contacts, Voicemail and Search fragments -->
     <FrameLayout
@@ -62,13 +62,19 @@
         layout="@layout/promotion_bottom_sheet"/>
   </androidx.coordinatorlayout.widget.CoordinatorLayout>
 
-  <!-- BottomNavBar -->
-  <include
-      android:id="@+id/bottom_nav_bar"
-      layout="@layout/bottom_nav_bar_layout"
+  <!-- Reserve the gesture area even when the tab bar is hidden. -->
+  <FrameLayout
+      android:id="@+id/bottom_nav_host"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:layout_alignParentBottom="true"/>
+      android:layout_alignParentBottom="true">
+
+    <include
+        android:id="@+id/bottom_nav_bar"
+        layout="@layout/bottom_nav_bar_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+  </FrameLayout>
 
   <!-- Holds Dialpad fragment -->
   <FrameLayout

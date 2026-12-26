@@ -18,7 +18,9 @@
 package com.android.dialer.main.impl.bottomnav;
 
 import android.content.Context;
+import android.graphics.Canvas;
 import android.util.AttributeSet;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.LinearLayout;
 
@@ -29,6 +31,8 @@ import com.android.dialer.R;
 import com.android.dialer.common.Assert;
 import com.android.dialer.common.LogUtil;
 import com.android.dialer.main.impl.MainActivity;
+
+import org.arkui.widget.FloatingTabDecoration;
 
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -57,6 +61,8 @@ public final class BottomNavBar extends LinearLayout {
 
   private final List<OnBottomNavTabSelectedListener> listeners = new ArrayList<>();
 
+  private final FloatingTabDecoration decoration;
+  private View selectedItem;
   private BottomNavItem speedDial;
   private BottomNavItem callLog;
   private BottomNavItem contacts;
@@ -65,6 +71,51 @@ public final class BottomNavBar extends LinearLayout {
 
   public BottomNavBar(Context context, @Nullable AttributeSet attrs) {
     super(context, attrs);
+    decoration = new FloatingTabDecoration(this);
+    setClipToPadding(false);
+  }
+
+  @Override
+  protected void onMeasure(int widthSpec, int heightSpec) {
+    if (getChildCount() > 0 && MeasureSpec.getMode(widthSpec) != MeasureSpec.UNSPECIFIED) {
+      int width = MeasureSpec.getSize(widthSpec) - getPaddingLeft() - getPaddingRight();
+      int margin = Math.max(0, (width - decoration.contentWidth(width)) / 2);
+      LayoutParams first = (LayoutParams) getChildAt(0).getLayoutParams();
+      first.setMarginStart(margin);
+      for (int i = 0; i < getChildCount(); i++) {
+        LayoutParams lp = (LayoutParams) getChildAt(i).getLayoutParams();
+        lp.setMarginEnd(isLastVisibleItem(i) ? margin : 0);
+        lp.bottomMargin = decoration.dp(8);
+      }
+    }
+    super.onMeasure(widthSpec, heightSpec);
+  }
+
+  private boolean isLastVisibleItem(int index) {
+    if (getChildAt(index).getVisibility() == GONE) return false;
+    for (int i = index + 1; i < getChildCount(); i++) {
+      if (getChildAt(i).getVisibility() != GONE) return false;
+    }
+    return true;
+  }
+
+  @Override
+  protected void dispatchDraw(Canvas canvas) {
+    decoration.draw(canvas, selectedItem);
+    super.dispatchDraw(canvas);
+  }
+
+  @Override
+  public boolean dispatchTouchEvent(MotionEvent event) {
+    if (event.getActionMasked() == MotionEvent.ACTION_DOWN
+        && !decoration.hit(event.getX(), event.getY())) return false;
+    return super.dispatchTouchEvent(event);
+  }
+
+  @Override
+  protected void onDetachedFromWindow() {
+    decoration.stop();
+    super.onDetachedFromWindow();
   }
 
   @Override
@@ -91,6 +142,8 @@ public final class BottomNavBar extends LinearLayout {
   }
 
   private void setSelected(View view) {
+    selectedItem = view;
+    invalidate();
     speedDial.setSelected(view == speedDial);
     callLog.setSelected(view == callLog);
     contacts.setSelected(view == contacts);

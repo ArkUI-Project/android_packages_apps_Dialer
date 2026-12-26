@@ -20,8 +20,8 @@
     android:orientation="vertical"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:minWidth="80dp"
-    android:minHeight="56dp"
+    android:minWidth="48dp"
+    android:minHeight="64dp"
     android:gravity="center">
 
   <FrameLayout
@@ -31,16 +31,8 @@
     <FrameLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="8dp">
-
-    <View
-        android:id="@+id/active_indicator"
-        android:layout_width="64dp"
-        android:layout_height="32dp"
-        android:background="@drawable/pill"
-        android:gravity="center"
-        android:visibility="visible"/>
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="2dp">
 
     <ImageView
         android:id="@+id/bottom_nav_item_image"
@@ -75,9 +67,11 @@
       android:id="@+id/bottom_nav_item_text"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:layout_marginBottom="16dp"
+      android:layout_marginBottom="4dp"
       android:gravity="center_horizontal"
       android:textSize="12sp"
+      android:importantForAccessibility="no"
+      android:visibility="gone"
       style="@style/Dialer.TextAppearance.OVERLINE"
       android:textColor="?android:attr/textColorPrimary"/>
 </com.android.dialer.main.impl.bottomnav.BottomNavItem>

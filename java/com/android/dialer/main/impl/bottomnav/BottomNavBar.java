@@ -79,12 +79,45 @@ public final class BottomNavBar extends LinearLayout {
   protected void onMeasure(int widthSpec, int heightSpec) {
     if (getChildCount() > 0 && MeasureSpec.getMode(widthSpec) != MeasureSpec.UNSPECIFIED) {
       int width = MeasureSpec.getSize(widthSpec) - getPaddingLeft() - getPaddingRight();
-      int margin = Math.max(0, (width - decoration.contentWidth(width)) / 2);
-      LayoutParams first = (LayoutParams) getChildAt(0).getLayoutParams();
-      first.setMarginStart(margin);
+      int content = decoration.contentWidth(width);
+      int margin = Math.max(0, (width - content) / 2);
+      int innerWidth = Math.max(0, content - decoration.dp(16));
+      int visibleCount = 0;
+      View firstVisible = null;
+      View lastVisible = null;
       for (int i = 0; i < getChildCount(); i++) {
-        LayoutParams lp = (LayoutParams) getChildAt(i).getLayoutParams();
-        lp.setMarginEnd(isLastVisibleItem(i) ? margin : 0);
+        View child = getChildAt(i);
+        if (child.getVisibility() != GONE) {
+          visibleCount++;
+          if (firstVisible == null) firstVisible = child;
+          lastVisible = child;
+        }
+      }
+      float baseWidth = decoration.dp(48);
+      float selectedWidth = (selectedItem != null && selectedItem.getVisibility() == VISIBLE)
+          ? ((BottomNavItem) selectedItem).getExpandedWidth() : baseWidth;
+      if (visibleCount > 1) {
+        selectedWidth = Math.max(baseWidth, Math.min(selectedWidth,
+            innerWidth - (visibleCount - 1) * baseWidth));
+      } else if (visibleCount == 1) {
+        selectedWidth = innerWidth;
+      }
+      if (selectedWidth <= 0f) selectedWidth = baseWidth;
+      float total = selectedWidth + Math.max(0, visibleCount - 1) * baseWidth;
+      int gap = visibleCount > 1
+          ? Math.max(0, Math.round((innerWidth - total) / (visibleCount - 1))) : 0;
+      int innerPad = decoration.dp(8);
+      for (int i = 0; i < getChildCount(); i++) {
+        View child = getChildAt(i);
+        LayoutParams lp = (LayoutParams) child.getLayoutParams();
+        lp.width = 0;
+        if (child.getVisibility() == GONE) {
+          lp.weight = 0f;
+          continue;
+        }
+        lp.weight = child == selectedItem ? selectedWidth : baseWidth;
+        lp.setMarginStart(child == firstVisible ? margin + innerPad : 0);
+        lp.setMarginEnd(child == lastVisible ? margin + innerPad : gap);
         lp.bottomMargin = decoration.dp(8);
       }
     }
@@ -143,6 +176,7 @@ public final class BottomNavBar extends LinearLayout {
 
   private void setSelected(View view) {
     selectedItem = view;
+    requestLayout();
     invalidate();
     speedDial.setSelected(view == speedDial);
     callLog.setSelected(view == callLog);

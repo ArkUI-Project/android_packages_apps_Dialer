@@ -20,7 +20,10 @@ package com.android.dialer.main.impl.bottomnav;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.util.AttributeSet;
+import android.util.TypedValue;
+import android.graphics.Typeface;
 import android.view.View;
+import android.view.animation.PathInterpolator;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -59,15 +62,64 @@ final class BottomNavItem extends LinearLayout {
 
   @Override
   public void setSelected(boolean selected) {
+    boolean wasSelected = isSelected();
     super.setSelected(selected);
-    int colorId = selected
-            ? DialerUtils.resolveColor(getContext(), android.R.attr.textColorPrimary)
-            : DialerUtils.resolveColor(getContext(), android.R.attr.textColorSecondary);
+    int selectedColor = resolveThemeColor("colorOnPrimary",
+        DialerUtils.resolveColor(getContext(), android.R.attr.textColorPrimary));
+    int unselectedColor = resolveThemeColor("colorOnSurfaceVariant",
+        DialerUtils.resolveColor(getContext(), android.R.attr.textColorSecondary));
+    int colorId = selected ? selectedColor : unselectedColor;
     image.setImageResource(selected ? drawableResSelected : drawableRes);
     image.setImageTintList(ColorStateList.valueOf(colorId));
     text.setTextColor(colorId);
+    text.setTypeface(Typeface.create("sans-serif",
+        selected ? Typeface.BOLD : Typeface.NORMAL));
 
-    text.setVisibility(selected ? View.VISIBLE : View.GONE);
+    text.animate().cancel();
+    if (selected) {
+      text.setVisibility(View.VISIBLE);
+      if (!wasSelected) {
+        float offset = 6f * getResources().getDisplayMetrics().density;
+        text.setAlpha(0f);
+        text.setTranslationX(offset);
+        text.animate()
+            .alpha(1f)
+            .translationX(0f)
+            .setDuration(240L)
+            .setInterpolator(new PathInterpolator(0.2f, 0f, 0f, 1f))
+            .start();
+      } else {
+        text.setAlpha(1f);
+        text.setTranslationX(0f);
+      }
+    } else {
+      text.setVisibility(View.GONE);
+      text.setAlpha(1f);
+      text.setTranslationX(0f);
+    }
+  }
+
+  int getExpandedWidth() {
+    float density = getResources().getDisplayMetrics().density;
+    float textWidth = text == null || text.getText() == null ? 0f
+        : text.getPaint().measureText(text.getText().toString());
+    return (int) Math.ceil((24f + 8f + 16f * 2f) * density + textWidth);
+  }
+
+  private int resolveThemeColor(String name, int fallback) {
+    int attr = getResources().getIdentifier(name, "attr", getContext().getPackageName());
+    if (attr == 0) attr = getResources().getIdentifier(name, "attr", "com.android.dialer");
+    if (attr != 0) {
+      TypedValue value = new TypedValue();
+      if (getContext().getTheme().resolveAttribute(attr, value, true)) {
+        if (value.type >= TypedValue.TYPE_FIRST_COLOR_INT
+            && value.type <= TypedValue.TYPE_LAST_COLOR_INT) {
+          return value.data;
+        }
+        if (value.resourceId != 0) return getContext().getColor(value.resourceId);
+      }
+    }
+    return fallback;
   }
 
   void setup(@StringRes int stringRes, @DrawableRes int drawableRes,

@@ -17,7 +17,7 @@
 <com.android.dialer.main.impl.bottomnav.BottomNavItem
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
+    android:orientation="horizontal"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:minWidth="48dp"
@@ -67,7 +67,8 @@
       android:id="@+id/bottom_nav_item_text"
       android:layout_width="wrap_content"
       android:layout_height="wrap_content"
-      android:layout_marginBottom="4dp"
+      android:layout_marginStart="6dp"
+      android:layout_marginEnd="2dp"
       android:gravity="center_horizontal"
       android:textSize="12sp"
       android:importantForAccessibility="no"

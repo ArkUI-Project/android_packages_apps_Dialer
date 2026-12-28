@@ -122,6 +122,10 @@ abstract class CallDetailsAdapterCommon extends RecyclerView.Adapter<RecyclerVie
       ((CallDetailsFooterViewHolder) holder).setPhoneNumber(getNumber());
     } else {
       CallDetailsEntryViewHolder viewHolder = (CallDetailsEntryViewHolder) holder;
+      // The contact header and action footer sit outside the group of call entries.
+      boolean first = position == 1;
+      boolean last = position == getItemCount() - 2;
+      holder.itemView.getBackground().setLevel((first ? 1 : 0) | (last ? 2 : 0));
       CallDetailsEntry entry = callDetailsEntries.getEntries(position - 1);
       viewHolder.setCallDetails(
           getNumber(),

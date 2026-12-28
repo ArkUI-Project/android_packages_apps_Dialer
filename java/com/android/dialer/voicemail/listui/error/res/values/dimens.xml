@@ -16,12 +16,12 @@
   -->
 
 <resources>
-  <dimen name="alert_main_padding">24dp</dimen>
+  <dimen name="alert_main_padding">16dp</dimen>
   <dimen name="alert_action_between_padding">11dp</dimen>
 
   <!-- Dimensions for promo card -->
   <dimen name="voicemail_promo_card_icon_size">24dp</dimen>
-  <dimen name="voicemail_promo_card_main_padding">24dp</dimen>
+  <dimen name="voicemail_promo_card_main_padding">16dp</dimen>
   <dimen name="voicemail_promo_card_title_padding">12dp</dimen>
   <dimen name="voicemail_promo_card_action_vertical_padding">4dp</dimen>
   <dimen name="voicemail_promo_card_action_end_padding">4dp</dimen>

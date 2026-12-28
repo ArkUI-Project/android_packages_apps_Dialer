@@ -14,50 +14,47 @@
      limitations under the License.
 -->
 
-<RelativeLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/ark_page"
+    android:orientation="vertical"
     tools:context="com.android.dialer.voicemail.settings.RecordVoicemailGreetingActivity">
 
   <LinearLayout
       android:id="@+id/linearLayout"
-      android:layout_width="wrap_content"
-      android:layout_height="wrap_content"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1"
       android:orientation="vertical"
-      android:gravity="center_horizontal"
-      android:layout_centerHorizontal="true"
-      android:layout_centerVertical="true"
-      android:layout_marginTop="120dp">
+      android:gravity="center">
 
     <com.android.dialer.voicemail.settings.RecordButton
         android:id="@+id/record_button"
-        android:width="192dp"
-        android:height="192dp"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="@dimen/voicemail_record_size"
+        android:layout_height="@dimen/voicemail_record_size"
+        android:stateListAnimator="@null"
+        android:foreground="@drawable/voicemail_record_ripple"
         android:background="@null"/>
 
     <TextView
         android:layout_width="wrap_content"
-        android:layout_height="match_parent"
-        android:layout_marginTop="40dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
         android:gravity="center_horizontal"
         android:textAppearance="@style/Dialer.TextAppearance.Primary"
-        android:textAllCaps="true"
         android:text="@string/change_greeting_text"/>
   </LinearLayout>
 
   <LinearLayout
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:layout_alignParentBottom="true"
-      android:layout_centerHorizontal="true"
-      android:orientation="horizontal"
-      style="?android:attr/buttonBarStyle">
+      android:layout_marginHorizontal="16dp"
+      android:layout_marginBottom="8dp"
+      android:orientation="horizontal">
 
     <Button
         android:id="@+id/save_button"
@@ -66,7 +63,7 @@
         android:layout_weight="1"
         android:text="@string/save_button_text"
         android:visibility="gone"
-        style="?android:attr/buttonBarButtonStyle"/>
+        style="@style/DialerPrimaryFlatButtonStyle"/>
 
     <Button
         android:id="@+id/redo_button"
@@ -75,6 +72,6 @@
         android:layout_weight="1"
         android:text="@string/redo_button_text"
         android:visibility="gone"
-        style="?android:attr/buttonBarButtonStyle"/>
+        style="@style/DialerFlatButtonStyle"/>
   </LinearLayout>
-</RelativeLayout>
+</LinearLayout>

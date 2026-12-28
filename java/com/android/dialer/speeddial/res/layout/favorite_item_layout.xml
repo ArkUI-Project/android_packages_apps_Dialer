@@ -24,6 +24,7 @@
 
   <FrameLayout
       android:id="@+id/avatar_container"
+      android:duplicateParentState="true"
       android:layout_width="wrap_content"
       android:layout_height="104dp"
       android:layout_gravity="center_horizontal"
@@ -32,6 +33,8 @@
 
     <QuickContactBadge
         android:id="@+id/avatar"
+        android:duplicateParentState="true"
+        android:foreground="@drawable/ark_icon_ripple"
         android:layout_width="104dp"
         android:layout_height="104dp"
         android:layout_gravity="center_horizontal"
@@ -54,6 +57,7 @@
           android:layout_width="24dp"
           android:layout_height="24dp"
           android:layout_gravity="center"
+          android:tint="@color/ark_on_action"
           android:src="@drawable/quantum_ic_videocam_vd_white_24"/>
     </FrameLayout>
   </FrameLayout>

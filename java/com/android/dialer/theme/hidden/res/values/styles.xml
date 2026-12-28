@@ -15,11 +15,10 @@
   ~ limitations under the License
   -->
 <resources>
-  <!-- Update to Theme.AppCompat.Light.NoActionBar once we no longer depend on ActionBars. -->
-  <style name="Dialer" parent="Theme.AppCompat.Light">
+  <style name="Dialer" parent="Theme.AppCompat.DayNight">
     <!-- Used to automatically style all buttons in Dialer -->
     <item name="android:textAppearanceButton">@style/DialerButtonTextStyle</item>
-    <item name="android:colorButtonNormal">?android:attr/colorPrimary</item>
+    <item name="android:colorButtonNormal">@color/ark_action</item>
 
     <!-- Used to style link text -->
     <item name="android:textColorLink">@color/dialer_theme_color</item>
@@ -45,12 +44,31 @@
   <!-- Used to style all Dialer's button's text. Every button is awarded this for free if the parent
      activity's theme extends from Dialer.ThemeBase(.NoActionBar) or doesn't specify a theme. -->
   <style name="DialerButtonTextStyle" parent="@android:style/TextAppearance.Material.Widget.Button">
-    <item name="android:textColor">?android:attr/textColorPrimaryInverse</item>
+    <item name="android:textColor">@color/ark_on_action</item>
   </style>
 
   <!-- Used to style all Dialer's AlertDialogs. Every button is awarded this for free if the parent
      activity's theme extends from Dialer.ThemeBase(.NoActionBar) or doesn't specify a theme. -->
-  <style name="AlertDialogTheme" parent="Theme.AppCompat.Light.Dialog.Alert">
+  <style name="AlertDialogTheme" parent="Theme.AppCompat.DayNight.Dialog.Alert">
+    <item name="android:forceDarkAllowed">false</item>
+    <item name="android:colorBackground">@color/ark_card</item>
+    <item name="android:colorBackgroundFloating">@color/ark_card</item>
+    <item name="android:textColorHint">@color/ark_secondary</item>
+    <item name="android:textColorLink">@color/ark_primary</item>
+    <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
+    <item name="android:windowTitleStyle">@style/ArkTitle</item>
+    <item name="android:textAppearanceLarge">@style/ArkTitle</item>
+    <item name="android:windowElevation">0dp</item>
+    <item name="android:buttonBarPositiveButtonStyle">@style/DialerPrimaryFlatButtonStyle</item>
+    <item name="android:buttonBarNegativeButtonStyle">@style/DialerFlatButtonStyle</item>
+    <item name="android:buttonBarNeutralButtonStyle">@style/DialerFlatButtonStyle</item>
+    <item name="buttonBarPositiveButtonStyle">@style/DialerPrimaryFlatButtonStyle</item>
+    <item name="buttonBarNegativeButtonStyle">@style/DialerFlatButtonStyle</item>
+    <item name="buttonBarNeutralButtonStyle">@style/DialerFlatButtonStyle</item>
+    <item name="colorControlNormal">@color/ark_secondary</item>
+    <item name="colorControlActivated">@color/ark_primary</item>
+    <item name="colorIcon">@color/ark_secondary</item>
+    <item name="colorIconSecondary">@color/ark_secondary</item>
     <item name="android:textColorPrimary">@color/dialer_primary_text_color</item>
     <item name="android:colorAccent">@color/dialer_theme_color</item>
     <item name="colorAccent">@color/dialer_theme_color</item>

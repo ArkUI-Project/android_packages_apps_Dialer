@@ -43,6 +43,7 @@
           android:layout_height="@dimen/voicemail_promo_card_icon_size"
           android:layout_gravity="top"
           android:importantForAccessibility="no"
+          android:tint="@color/ark_error"
           android:src="@drawable/ic_voicemail_error_24px"/>
 
       <LinearLayout
@@ -90,13 +91,11 @@
           android:id="@+id/secondary_action"
           style="@style/ErrorActionStyle"
           android:paddingEnd="@dimen/voicemail_promo_card_action_between_padding"
-          android:background="?android:attr/selectableItemBackground"
           android:nextFocusForward="@+id/primary_action"/>
 
       <TextView
           android:id="@+id/primary_action"
           style="@style/ErrorActionStyle"
-          android:background="?android:attr/selectableItemBackground"
           android:nextFocusForward="@+id/primary_action_raised"/>
 
       <TextView

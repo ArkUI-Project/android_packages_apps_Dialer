@@ -18,17 +18,19 @@
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/ArkListRow"
     android:orientation="horizontal"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/search_row_height"
+    android:layout_height="wrap_content"
+    android:minHeight="72dp"
     android:paddingStart="8dp"
-    android:paddingEnd="8dp"
-    android:background="?android:attr/selectableItemBackground">
+    android:paddingEnd="8dp">
 
   <QuickContactBadge
       android:id="@+id/photo"
       android:layout_width="@dimen/search_row_height"
       android:layout_height="@dimen/search_row_height"
+      android:layout_centerVertical="true"
       android:padding="@dimen/search_photo_padding"
       android:clickable="false"
       android:forceDarkAllowed="false" />
@@ -64,10 +66,12 @@
       android:layout_width="@dimen/search_row_height"
       android:layout_height="@dimen/search_row_height"
       android:layout_alignParentEnd="true"
+      android:layout_centerVertical="true"
+      android:background="@drawable/ark_icon_ripple"
       android:padding="@dimen/call_to_action_padding"
       android:visibility="gone"
       android:scaleType="center"
-      app:tint="?colorIcon" />
+      android:tint="@color/dialer_call_green" />
 
   <ImageView
       android:id="@+id/work_icon"

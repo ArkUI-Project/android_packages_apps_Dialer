@@ -15,6 +15,7 @@
 -->
 
 <resources>
+  <dimen name="voicemail_record_size">192dp</dimen>
   <dimen name="track_width">15dp</dimen>
   <dimen name="center_icon_radius">48dp</dimen>
 </resources>

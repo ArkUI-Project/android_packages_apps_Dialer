@@ -15,15 +15,22 @@
   ~ limitations under the License
   -->
 <resources>
+  <style name="ArkListRow">
+    <item name="android:layout_marginHorizontal">16dp</item>
+    <item name="android:layout_marginBottom">2dp</item>
+    <item name="android:minHeight">64dp</item>
+    <item name="android:background">@drawable/ark_row</item>
+  </style>
+
   <!-- TODO(calderwoodra): Delete this once new call log and new voicemail ship. -->
   <!-- Ideally we would make a callLogCardStyle attribute but we don't want to expand dialer/app -->
   <style name="CallLogCardStyle" parent="CardView">
     <item name="android:layout_width">match_parent</item>
     <item name="android:layout_height">wrap_content</item>
-    <item name="android:layout_margin">4dp</item>
+    <item name="android:layout_marginBottom">2dp</item>
     <item name="android:baselineAligned">false</item>
     <item name="cardCornerRadius">28dp</item>
-    <item name="cardBackgroundColor">?android:attr/colorBackground</item>
+    <item name="cardBackgroundColor">@color/ark_card</item>
     <item name="cardElevation">0dp</item>
   </style>
 
@@ -35,7 +42,7 @@
 
   <style name="LocationPermCardStyle" parent="CallLogCardStyle">
     <item name="cardBackgroundColor">@color/cardBackgroundColor</item>
-    <item name="android:layout_margin">8dp</item>
+    <item name="android:layout_marginHorizontal">16dp</item>
   </style>
 
   <style name="CallStatsCardStyle" parent="CallLogCardStyle">

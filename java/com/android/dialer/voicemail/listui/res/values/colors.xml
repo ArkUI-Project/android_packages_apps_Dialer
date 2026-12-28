@@ -15,5 +15,5 @@
   ~ limitations under the License
   -->
 <resources>
-  <color name="voicemail_icon_disabled_tint">#80000000</color>
+  <color name="voicemail_icon_disabled_tint">@color/ark_secondary</color>
 </resources>

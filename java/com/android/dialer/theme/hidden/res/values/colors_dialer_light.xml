@@ -14,16 +14,28 @@
   ~ limitations under the License
   -->
 <resources>
-  <!-- Essential theme colors -->
-  <color name="dialer_theme_color">@android:color/system_accent1_600</color>
+  <color name="ark_page">@android:color/system_surface_container_light</color>
+  <color name="ark_card">@android:color/system_surface_bright_light</color>
+  <color name="ark_key">@android:color/system_surface_container_highest_light</color>
+  <color name="ark_text">@android:color/system_on_surface_light</color>
+  <color name="ark_secondary">@android:color/system_on_surface_variant_light</color>
+  <color name="ark_primary">@android:color/system_primary_light</color>
+  <color name="ark_on_primary">@android:color/system_on_primary_light</color>
+  <color name="ark_action">@android:color/system_primary_container_light</color>
+  <color name="ark_on_action">@android:color/system_on_primary_container_light</color>
+  <color name="ark_selection">@android:color/system_secondary_container_light</color>
+  <color name="ark_error">@android:color/system_error_light</color>
+
+  <!-- Legacy resources resolve to the same roles as the newer screens. -->
+  <color name="dialer_theme_color">@color/ark_primary</color>
   <color name="dialer_theme_color_20pct">#332A56C6</color>
-  <color name="dialer_theme_color_dark">@color/dialer_background_color</color>
-  <color name="dialer_primary_color">@android:color/system_neutral2_50</color>
-  <color name="dialer_ripple_color">#1f000000</color>
-  <color name="dialer_background_color">@android:color/system_neutral1_10</color>
-  <color name="dialer_background_floating">@android:color/system_neutral1_50</color>
-  <color name="dialer_search_bar_color">@android:color/system_neutral1_50</color>
-  <color name="rounded_dialpad_bg_color">@android:color/system_neutral1_100</color>
-  <color name="searchbar_icon_color">@android:color/system_neutral1_900</color>
-  <color name="dialer_theme_color_light">@android:color/system_accent1_600</color>
+  <color name="dialer_theme_color_dark">@color/ark_page</color>
+  <color name="dialer_primary_color">@color/ark_page</color>
+  <color name="dialer_ripple_color">@color/ark_ripple</color>
+  <color name="dialer_background_color">@color/ark_page</color>
+  <color name="dialer_background_floating">@color/ark_card</color>
+  <color name="dialer_search_bar_color">@color/ark_key</color>
+  <color name="rounded_dialpad_bg_color">@color/ark_card</color>
+  <color name="searchbar_icon_color">@color/ark_secondary</color>
+  <color name="dialer_theme_color_light">@color/ark_primary</color>
 </resources>

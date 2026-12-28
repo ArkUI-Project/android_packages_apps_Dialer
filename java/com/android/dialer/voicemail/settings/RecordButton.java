@@ -19,7 +19,6 @@ package com.android.dialer.voicemail.settings;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
@@ -100,10 +99,10 @@ public class RecordButton extends AppCompatButton {
     recordedDrawable = ContextCompat.getDrawable(getContext(), R.drawable.start_playback_drawable);
     playingDrawable = ContextCompat.getDrawable(getContext(), R.drawable.stop_playback_drawable);
 
-    fixQuantumIconTint(Color.WHITE);
+    fixQuantumIconTint(ContextCompat.getColor(getContext(), R.color.ark_on_action));
 
-    mainTrackPaint = getBasePaint(R.color.dialer_call_green);
-    secondaryTrackPaint = getBasePaint(R.color.dialer_call_green);
+    mainTrackPaint = getBasePaint(R.color.ark_primary);
+    secondaryTrackPaint = getBasePaint(R.color.ark_primary);
     secondaryTrackPaint.setAlpha(secondaryTrackAlpha);
 
     setState(RecordVoicemailGreetingActivity.RECORD_GREETING_INIT);
@@ -144,19 +143,19 @@ public class RecordButton extends AppCompatButton {
   public void setState(@ButtonState int state) {
     switch (state) {
       case RecordVoicemailGreetingActivity.RECORD_GREETING_INIT:
-        mainTrackPaint = getBasePaint(R.color.dialer_call_green);
-        secondaryTrackPaint = getBasePaint(R.color.dialer_call_green);
+        mainTrackPaint = getBasePaint(R.color.ark_primary);
+        secondaryTrackPaint = getBasePaint(R.color.ark_primary);
         secondaryTrackPaint.setAlpha(secondaryTrackAlpha);
         currentCenterDrawable = readyDrawable;
         break;
       case RecordVoicemailGreetingActivity.RECORD_GREETING_PLAYING_BACK:
-        mainTrackPaint = getBasePaint(R.color.google_blue_500);
-        secondaryTrackPaint = getBasePaint(R.color.google_blue_50);
+        mainTrackPaint = getBasePaint(R.color.ark_primary);
+        secondaryTrackPaint = getBasePaint(R.color.ark_action);
         currentCenterDrawable = playingDrawable;
         break;
       case RecordVoicemailGreetingActivity.RECORD_GREETING_RECORDED:
-        mainTrackPaint = getBasePaint(R.color.google_blue_500);
-        secondaryTrackPaint = getBasePaint(R.color.google_blue_50);
+        mainTrackPaint = getBasePaint(R.color.ark_primary);
+        secondaryTrackPaint = getBasePaint(R.color.ark_action);
         currentCenterDrawable = recordedDrawable;
         break;
       case RecordVoicemailGreetingActivity.RECORD_GREETING_RECORDING:

@@ -28,6 +28,8 @@ import android.text.TextUtils;
 import android.text.format.DateUtils;
 import android.view.View;
 
+import androidx.core.graphics.ColorUtils;
+
 import com.android.dialer.R;
 import com.android.dialer.app.calllog.calllogcache.CallLogCache;
 import com.android.dialer.calllogutils.PhoneCallDetails;
@@ -149,13 +151,11 @@ public class PhoneCallDetailsHelper {
       views.callAccountLabel.setVisibility(View.VISIBLE);
       views.callAccountLabel.setText(accountLabel);
       int color = callLogCache.getAccountColor(details.accountHandle);
-      if (color == PhoneAccount.NO_HIGHLIGHT_COLOR) {
-        int defaultColor = R.color.dialer_secondary_text_color;
-        views.callAccountLabel.setTextColor(context.getResources().getColor(defaultColor,
-                context.getTheme()));
-      } else {
-        views.callAccountLabel.setTextColor(color);
+      if (color == PhoneAccount.NO_HIGHLIGHT_COLOR
+          || ColorUtils.calculateContrast(color, context.getColor(R.color.ark_card)) < 4.5) {
+        color = context.getColor(R.color.ark_secondary);
       }
+      views.callAccountLabel.setTextColor(color);
     } else {
       views.callAccountLabel.setVisibility(View.GONE);
     }

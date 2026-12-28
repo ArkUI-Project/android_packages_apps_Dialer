@@ -21,22 +21,17 @@ import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.provider.CallLog.Calls;
 import android.util.AttributeSet;
 import android.view.View;
 
-import androidx.annotation.ColorInt;
 import androidx.annotation.DrawableRes;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.content.res.ResourcesCompat;
 
 import com.android.dialer.R;
-import com.android.dialer.theme.base.Theme;
-import com.android.dialer.theme.base.ThemeComponent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -80,6 +75,8 @@ public class CallTypeIconsView extends View {
     if (largeResources == null && useLargeIcons) {
       largeResources = new Resources(context, true);
     }
+    // The drawable cache can outlive a change of theme or wallpaper.
+    (useLargeIcons ? largeResources : resources).applyColors(context);
   }
 
   public void clear() {
@@ -269,61 +266,41 @@ public class CallTypeIconsView extends View {
     /** The margin to use for icons. */
     final int iconMargin;
 
-    /**
-     * Configures the call icon drawables. A single white call arrow which points down and left is
-     * used as a basis for all of the call arrow icons, applying rotation and colors as needed.
-     *
-     * <p>For each drawable we call mutate so that a new instance of the drawable is created. This
-     * is done so that when we apply a color filter to the drawables, they are recolored across
-     * dialer.
-     *
-     * @param context The current context.
-     */
     public Resources(Context context, boolean largeIcons) {
-      final android.content.res.Resources r = context.getResources();
-      android.content.res.Resources.Theme contextTheme = context.getTheme();
+      incoming = getBitmap(context, R.drawable.quantum_ic_call_received_vd_theme_24, largeIcons);
+      outgoing = getBitmap(context, R.drawable.quantum_ic_call_made_vd_theme_24, largeIcons);
+      missed = getBitmap(context, R.drawable.quantum_ic_call_missed_vd_theme_24, largeIcons);
+      voicemail = getBitmap(context, R.drawable.quantum_ic_voicemail_vd_theme_24, largeIcons);
+      blocked = getBitmap(context, R.drawable.quantum_ic_block_vd_theme_24, largeIcons);
+      videoCall = getBitmap(context, R.drawable.quantum_ic_videocam_vd_white_24, largeIcons);
+      hdCall = getBitmap(context, R.drawable.quantum_ic_hd_vd_theme_24, largeIcons);
+      wifiCall = getBitmap(context, R.drawable.quantum_ic_signal_wifi_4_bar_vd_theme_24, largeIcons);
+      assistedDialedCall = getBitmap(context, R.drawable.quantum_ic_language_vd_theme_24, largeIcons);
+      rttCall = getBitmap(context, R.drawable.quantum_ic_rtt_vd_theme_24, largeIcons);
 
-      incoming = getBitmap(context, R.drawable.quantum_ic_call_received_vd_theme_24,
-              r.getColor(R.color.answered_incoming_call, contextTheme), largeIcons);
-
-      // Create a rotated instance of the call arrow for outgoing calls.
-      outgoing = getBitmap(context, R.drawable.quantum_ic_call_made_vd_theme_24,
-              r.getColor(R.color.answered_outgoing_call, contextTheme), largeIcons);
-
-      // Need to make a copy of the arrow drawable, otherwise the same instance colored
-      // above will be recolored here.
-      missed = getBitmap(context, R.drawable.quantum_ic_call_missed_vd_theme_24,
-              r.getColor(R.color.dialer_red, contextTheme), largeIcons);
-
-      Theme theme = ThemeComponent.get(context).theme();
-      int iconColor = theme.getColorIcon();
-
-      voicemail = getBitmap(context, R.drawable.quantum_ic_voicemail_vd_theme_24, iconColor,
-              largeIcons);
-      blocked = getBitmap(context, R.drawable.quantum_ic_block_vd_theme_24, iconColor,
-              largeIcons);
-      videoCall = getBitmap(context, R.drawable.quantum_ic_videocam_vd_white_24, iconColor,
-              largeIcons);
-      hdCall = getBitmap(context, R.drawable.quantum_ic_hd_vd_theme_24, iconColor,
-              largeIcons);
-      wifiCall = getBitmap(context, R.drawable.quantum_ic_signal_wifi_4_bar_vd_theme_24,
-              iconColor, largeIcons);
-      assistedDialedCall = getBitmap(context, R.drawable.quantum_ic_language_vd_theme_24,
-              iconColor, largeIcons);
-      rttCall = getBitmap(context, R.drawable.quantum_ic_rtt_vd_theme_24, iconColor,
-              largeIcons);
-
-      iconMargin = largeIcons ? 0 : r.getDimensionPixelSize(R.dimen.call_log_icon_margin);
+      iconMargin =
+          largeIcons ? 0 : context.getResources().getDimensionPixelSize(R.dimen.call_log_icon_margin);
     }
 
-    private Drawable getBitmap(Context context, @DrawableRes int iconId, @ColorInt int color,
-                               boolean largeIcons) {
-      final android.content.res.Resources r = context.getResources();
+    private void applyColors(Context context) {
+      incoming.setTint(context.getColor(R.color.answered_incoming_call));
+      outgoing.setTint(context.getColor(R.color.answered_outgoing_call));
+      missed.setTint(context.getColor(R.color.missed_call));
+      int iconColor = context.getColor(R.color.ark_secondary);
+      voicemail.setTint(iconColor);
+      blocked.setTint(iconColor);
+      videoCall.setTint(iconColor);
+      hdCall.setTint(iconColor);
+      wifiCall.setTint(iconColor);
+      assistedDialedCall.setTint(iconColor);
+      rttCall.setTint(iconColor);
+    }
+
+    private Drawable getBitmap(Context context, @DrawableRes int iconId, boolean largeIcons) {
       Drawable drawable = largeIcons
-              ? ResourcesCompat.getDrawable(r, iconId, context.getTheme())
+              ? ResourcesCompat.getDrawable(context.getResources(), iconId, context.getTheme())
               : getScaledBitmap(context, iconId);
-      drawable.setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
-      return drawable;
+      return drawable.mutate();
     }
 
     // Gets the icon, scaled to the height of the call type icons. This helps display all the

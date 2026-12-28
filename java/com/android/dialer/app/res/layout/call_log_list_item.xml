@@ -33,13 +33,19 @@
     android:layout_marginEnd="@dimen/call_log_outer_margin"
     android:paddingTop="@dimen/call_log_day_group_padding_top"
     android:paddingBottom="@dimen/call_log_day_group_padding_bottom"
+    android:textColor="@color/ark_primary"
     style="@style/Dialer.TextAppearance.OVERLINE.Ellipsize"/>
 
   <androidx.cardview.widget.CardView
     android:id="@+id/call_log_row"
-    style="@style/CallLogCardStyle">
+    style="@style/CallLogCardStyle"
+    app:cardBackgroundColor="@android:color/transparent"
+    app:cardCornerRadius="0dp">
 
+    <!-- Draw the grouped background behind both the primary row and its expanded actions. -->
     <LinearLayout
+      android:background="@drawable/ark_row"
+      android:addStatesFromChildren="true"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:orientation="vertical">
@@ -50,7 +56,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingStart="@dimen/call_log_start_margin"
-        android:paddingEnd="@dimen/call_log_outer_margin"
+        android:paddingEnd="@dimen/call_log_start_margin"
+        android:minHeight="64dp"
         android:paddingTop="@dimen/call_log_vertical_padding"
         android:paddingBottom="@dimen/call_log_vertical_padding"
         android:orientation="horizontal"
@@ -69,7 +76,7 @@
               android:id="@+id/quick_contact_photo"
               android:layout_width="@dimen/contact_photo_size"
               android:layout_height="@dimen/contact_photo_size"
-              android:paddingTop="2dp"
+              android:foreground="@drawable/ark_icon_ripple"
               android:nextFocusRight="@id/primary_action_view"
               android:focusable="true"
               android:forceDarkAllowed="false" />
@@ -129,7 +136,7 @@
               android:layout_height="wrap_content"
               android:layout_marginEnd="@dimen/call_log_icon_margin"
               android:layout_gravity="center_vertical"
-              style="Dialer.TextAppearance.Secondary.Ellipsize"/>
+              style="@style/Dialer.TextAppearance.Secondary.Ellipsize"/>
 
           </LinearLayout>
 
@@ -140,7 +147,7 @@
             android:layout_marginTop="@dimen/call_log_call_account_margin_bottom"
             android:layout_marginEnd="@dimen/call_log_icon_margin"
             android:visibility="gone"
-            style="Dialer.TextAppearance.Secondary2.Ellipsize"/>
+            style="@style/Dialer.TextAppearance.Secondary2.Ellipsize"/>
 
         </LinearLayout>
 
@@ -149,10 +156,10 @@
           android:layout_width="@dimen/call_log_list_item_primary_action_dimen"
           android:layout_height="@dimen/call_log_list_item_primary_action_dimen"
           android:layout_gravity="center_vertical"
-          android:background="?android:attr/selectableItemBackgroundBorderless"
+          android:background="@drawable/ark_icon_ripple"
           android:scaleType="center"
           android:visibility="gone"
-          app:tint="?colorIcon" />
+          android:tint="@color/ark_primary" />
 
       </LinearLayout>
 

@@ -73,5 +73,5 @@
       android:importantForAccessibility="no"
       android:visibility="gone"
       style="@style/Dialer.TextAppearance.OVERLINE"
-      android:textColor="?android:attr/textColorPrimary"/>
+      android:textColor="@color/ark_secondary"/>
 </com.android.dialer.main.impl.bottomnav.BottomNavItem>

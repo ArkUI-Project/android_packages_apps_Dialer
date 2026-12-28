@@ -31,13 +31,7 @@
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight="4"
-        android:background="#00000000"/>
-
-    <!-- Dialpad shadow -->
-    <View
-        android:layout_width="@dimen/shadow_length"
-        android:layout_height="match_parent"
-        android:background="@drawable/shadow_fade_left"/>
+        android:background="@android:color/transparent"/>
 
     <RelativeLayout
         android:layout_width="0dp"
@@ -56,9 +50,7 @@
 
       <ListView
           android:id="@+id/dialpadChooser"
-          android:layout_width="match_parent"
-          android:layout_height="wrap_content"
-          android:background="?android:attr/colorBackgroundFloating"
+          style="@style/DialpadChooser"
           android:visibility="gone"/>
 
       <!-- Margin bottom and alignParentBottom don't work well together, so use a Space instead. -->
@@ -78,7 +70,12 @@
           android:src="@drawable/quantum_ic_call_vd_theme_24"
           android:visibility="invisible"
           app:backgroundTint="@color/dialer_call_green"
-          app:elevation="@dimen/floating_action_button_translation_z"/>
+          app:tint="@color/dialer_call_icon_color"
+          android:foreground="@drawable/ark_icon_ripple"
+          app:rippleColor="@android:color/transparent"
+          app:elevation="0dp"
+          app:pressedTranslationZ="0dp"
+          app:hoveredFocusedTranslationZ="0dp"/>
     </RelativeLayout>
   </LinearLayout>
 </view>

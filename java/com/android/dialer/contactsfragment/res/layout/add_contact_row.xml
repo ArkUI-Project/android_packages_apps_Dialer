@@ -21,15 +21,17 @@
     android:id="@+id/click_target"
     android:orientation="horizontal"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/row_height"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/row_height"
     android:layout_marginTop="8dp"
-    android:layout_marginStart="@dimen/header_width"
+    android:layout_marginBottom="2dp"
+    android:layout_marginStart="@dimen/row_end_margin"
     android:layout_marginEnd="@dimen/row_end_margin"
     android:paddingTop="@dimen/row_top_bottom_padding"
     android:paddingBottom="@dimen/row_top_bottom_padding"
-    android:paddingStart="@dimen/row_start_padding"
+    android:paddingStart="56dp"
     android:gravity="center_vertical"
-    android:background="?android:attr/selectableItemBackground">
+    android:background="@drawable/ark_row_single">
 
   <ImageView
       android:id="@+id/photo"
@@ -37,15 +39,16 @@
       android:layout_height="@dimen/photo_size"
       android:src="@drawable/quantum_ic_person_add_vd_theme_24"
       android:scaleType="center"
-      app:tint="?colorIcon" />
+      app:tint="@color/ark_primary" />
 
   <TextView
       android:id="@+id/contact_name"
       android:layout_width="wrap_content"
-      android:layout_height="match_parent"
+      android:layout_height="wrap_content"
       android:paddingStart="@dimen/text_padding_start"
       android:paddingEnd="@dimen/text_padding_end"
       android:gravity="center_vertical"
       android:text="@string/all_contacts_empty_add_contact_action"
+      android:textColor="@color/ark_primary"
       style="@style/Dialer.TextAppearance.Primary"/>
 </LinearLayout>

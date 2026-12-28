@@ -211,6 +211,8 @@ class CallStatsAdapter extends RecyclerView.Adapter {
     CallStatsDetails details = mShownItems.get(position);
     CallStatsDetails first = mShownItems.get(0);
     CallStatsListItemViewHolder views = (CallStatsListItemViewHolder) viewHolder;
+    views.itemView.getBackground().setLevel(
+        (position == 0 ? 1 : 0) | (position == getItemCount() - 1 ? 2 : 0));
 
     if (PhoneNumberHelper.canPlaceCallsTo(details.number, details.numberPresentation)
         && !details.isVoicemailNumber) {

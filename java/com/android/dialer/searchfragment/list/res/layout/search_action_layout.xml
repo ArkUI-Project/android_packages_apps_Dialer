@@ -17,9 +17,9 @@
   -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/ArkListRow"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:minHeight="48dp">
+    android:layout_height="wrap_content">
 
   <ImageView
       android:id="@+id/search_action_image"
@@ -28,7 +28,7 @@
       android:layout_marginStart="8dp"
       android:layout_gravity="center_vertical|start"
       android:padding="12dp"
-      app:tint="?colorIcon" />
+      app:tint="@color/ark_primary" />
 
   <TextView
       android:id="@+id/search_action_text"

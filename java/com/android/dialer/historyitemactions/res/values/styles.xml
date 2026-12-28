@@ -16,10 +16,17 @@
  -->
 <resources>
   <style name="HistoryItemBottomSheet.Base" parent="Theme.Design.Light.BottomSheetDialog">
-    <item name="android:windowDrawsSystemBarBackgrounds">false</item>
+    <item name="android:colorBackgroundFloating">@color/ark_card</item>
+    <item name="android:textColorPrimary">@color/ark_text</item>
+    <item name="android:textColorSecondary">@color/ark_secondary</item>
+    <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    <item name="android:windowLightNavigationBar">@bool/ark_light_bars</item>
+    <item name="android:windowLightStatusBar">@bool/ark_light_bars</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:enforceNavigationBarContrast">false</item>
     <item name="android:windowTranslucentNavigation">false</item>
     <item name="android:windowTranslucentStatus">false</item>
-    <item name="android:navigationBarColor">?android:attr/colorBackgroundFloating</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
   </style>
 
   <style name="HistoryItemBottomSheet" parent="HistoryItemBottomSheet.Base">
@@ -27,6 +34,7 @@
   </style>
 
   <style name="HistoryItemBottomSheet.BottomSheetStyle" parent="Widget.Design.BottomSheet.Modal">
+    <item name="android:background">@drawable/ark_sheet</item>
     <item name="behavior_peekHeight">405dp</item>
   </style>
 </resources>

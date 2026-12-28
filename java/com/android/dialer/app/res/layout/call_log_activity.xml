@@ -19,7 +19,7 @@
     android:id="@+id/calllog_frame"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
+    android:background="@color/ark_page"
     android:orientation="vertical">
   <com.android.contacts.common.list.ViewPagerTabs
       android:id="@+id/viewpager_header"
@@ -27,7 +27,8 @@
       android:layout_width="match_parent"
       android:layout_height="@dimen/tab_height"
       android:layout_gravity="top"
-      android:elevation="@dimen/tab_elevation"
+      android:background="@color/ark_page"
+      android:elevation="0dp"
       android:orientation="horizontal"
       android:textAllCaps="false"/>
   <androidx.viewpager.widget.ViewPager

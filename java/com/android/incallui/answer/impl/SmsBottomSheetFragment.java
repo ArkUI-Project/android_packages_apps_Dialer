@@ -20,8 +20,6 @@ package com.android.incallui.answer.impl;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
-import android.content.res.TypedArray;
-import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.ContextThemeWrapper;
 import android.view.LayoutInflater;
@@ -66,6 +64,7 @@ public class SmsBottomSheetFragment extends BottomSheetDialogFragment {
           LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, @Nullable Bundle bundle) {
     LinearLayout layout = new LinearLayout(getContext());
     layout.setOrientation(LinearLayout.VERTICAL);
+    layout.setBackgroundResource(R.color.ark_card);
     List<CharSequence> items = getArguments().getCharSequenceArrayList(ARG_OPTIONS);
     if (items != null) {
       for (CharSequence item : items) {
@@ -96,20 +95,15 @@ public class SmsBottomSheetFragment extends BottomSheetDialogFragment {
   }
 
   private TextView newTextViewItem(@Nullable final CharSequence text) {
-    int[] attrs = new int[] {android.R.attr.selectableItemBackground};
     Context context = new ContextThemeWrapper(getContext(), getTheme());
-    TypedArray typedArray = context.obtainStyledAttributes(attrs);
-    Drawable background = typedArray.getDrawable(0);
-    // noinspection ResourceType
-    typedArray.recycle();
 
     TextView textView = new TextView(context);
     textView.setText(text == null ? getString(R.string.call_incoming_message_custom) : text);
     int padding = (int) DpUtil.dpToPx(context, 16);
     textView.setPadding(padding, padding, padding, padding);
-    textView.setBackground(background);
-    textView.setTextColor(context.getColor(R.color.blue_grey_100));
+    textView.setBackgroundResource(R.drawable.ark_pill_ripple);
     textView.setTextAppearance(R.style.TextAppearance_AppCompat_Widget_PopupMenu_Large);
+    textView.setTextColor(context.getColor(R.color.ark_text));
 
     LayoutParams params =
         new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);

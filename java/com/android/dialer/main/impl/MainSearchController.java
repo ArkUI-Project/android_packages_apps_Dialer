@@ -30,7 +30,6 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.annotation.AttrRes;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
@@ -52,7 +51,6 @@ import com.android.dialer.main.impl.toolbar.SearchBarListener;
 import com.android.dialer.searchfragment.list.NewSearchFragment;
 import com.android.dialer.searchfragment.list.NewSearchFragment.SearchFragmentListener;
 import com.android.dialer.smartdial.util.SmartDialNameMatcher;
-import com.android.dialer.util.DialerUtils;
 import com.android.dialer.util.TransactionSafeActivity;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -334,7 +332,6 @@ public class MainSearchController implements SearchBarListener {
       fab.show();
     }
     showBottomNav();
-    updateStatusBarColor(android.R.attr.statusBarColor);
     toolbar.collapse(animate);
     activity.getSupportFragmentManager().beginTransaction().hide(searchFragment).commit();
 
@@ -400,7 +397,6 @@ public class MainSearchController implements SearchBarListener {
     toolbar.expand(/* animate=*/ true, query, /* requestFocus */ true);
     toolbar.showKeyboard();
     hideBottomNav();
-    updateStatusBarColor(android.R.attr.colorBackgroundFloating);
 
     FragmentTransaction transaction = activity.getSupportFragmentManager().beginTransaction();
     // Show Search
@@ -542,11 +538,6 @@ public class MainSearchController implements SearchBarListener {
       // request focus or we'll break physical/bluetooth keyboards typing.
       toolbar.expand(/* animate */ false, Optional.empty(), /* requestFocus */ !isSlideUp);
     }
-  }
-
-  private void updateStatusBarColor(@AttrRes int colorAttribute) {
-      int color = DialerUtils.resolveColor(activity, colorAttribute);
-      activity.getWindow().setStatusBarColor(color);
   }
 
   private void notifyListenersOnSearchOpen() {

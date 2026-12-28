@@ -16,5 +16,5 @@
 
 <resources>
   <!-- Colors for incoming and outgoing calls in the call statistics -->
-  <color name="call_stats_bar_background">#88888888</color>
+  <color name="call_stats_bar_background">@color/ark_key</color>
 </resources>

@@ -57,10 +57,12 @@
   </style>
 
   <style name="Answer.Button.Answer">
+    <item name="android:tint">@color/dialer_call_icon_color</item>
     <item name="android:background">@drawable/answer_answer_background</item>
   </style>
 
   <style name="Answer.Button.Decline">
+    <item name="android:tint">@color/incall_end_call_icon_color</item>
     <item name="android:background">@drawable/incall_end_call_background</item>
   </style>
 

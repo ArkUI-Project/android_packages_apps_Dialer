@@ -14,7 +14,10 @@
   ~ See the License for the specific language governing permissions and
   ~ limitations under the License
   -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android"
-  android:shape="rectangle">
-  <solid android:color="?android:attr/colorBackgroundFloating"/>
-</shape>
+<!-- The expanded container consumes its margins. Inset only the paint so the
+     expanded input keeps the full animated height and the same 48dp field. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:drawable="@drawable/search_bar_background_rounded_corners"
+      android:left="@dimen/search_bar_margin" android:right="@dimen/search_bar_margin"
+      android:top="@dimen/search_bar_margin" android:bottom="@dimen/search_bar_margin"/>
+</layer-list>

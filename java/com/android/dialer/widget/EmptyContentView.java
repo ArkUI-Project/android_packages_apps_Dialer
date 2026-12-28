@@ -67,6 +67,8 @@ public class EmptyContentView extends LinearLayout implements View.OnClickListen
 
     // Don't let touches fall through the empty view.
     setClickable(true);
+    // Only its button can be selected with keys, not the whole width of the screen.
+    setFocusable(false);
     imageView = (ImageView) findViewById(R.id.empty_list_view_image);
     descriptionView = (TextView) findViewById(R.id.empty_list_view_message);
     actionView = findViewById(R.id.empty_list_view_action);

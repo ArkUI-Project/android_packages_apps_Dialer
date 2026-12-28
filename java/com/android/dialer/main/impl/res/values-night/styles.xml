@@ -15,13 +15,5 @@
   ~ limitations under the License
   -->
 <resources>
-
-  <style name="LaunchTheme" parent="Theme.AppCompat.DayNight.DarkActionBar">
-    <item name="android:colorPrimary">@color/dialer_primary_color</item>
-    <item name="colorPrimary">@color/dialer_primary_color</item>
-    <item name="android:colorPrimaryDark">@color/dialer_theme_color_dark</item>
-    <item name="colorPrimaryDark">@color/dialer_theme_color_dark</item>
-    <item name="android:windowLightStatusBar">false</item>
-  </style>
-
+  <style name="LaunchTheme" parent="Dialer.ThemeBase.NoActionBar"/>
 </resources>

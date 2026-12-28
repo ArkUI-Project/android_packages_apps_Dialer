@@ -16,30 +16,11 @@
   -->
 <resources>
 
-  <style name="LaunchTheme" parent="Theme.AppCompat.DayNight.DarkActionBar">
-    <item name="android:colorPrimary">@color/dialer_primary_color</item>
-    <item name="colorPrimary">@color/dialer_primary_color</item>
-    <item name="android:colorPrimaryDark">@color/dialer_theme_color_dark</item>
-    <item name="colorPrimaryDark">@color/dialer_theme_color_dark</item>
-    <item name="android:windowLightStatusBar">true</item>
-  </style>
+  <style name="LaunchTheme" parent="Dialer.ThemeBase.NoActionBar"/>
 
-  <!-- Activities should use this theme as their style -->
-  <style name="MainActivityTheme" parent="MainActivityThemeBase">
-    <!-- Used to change the navigation bar color -->
-    <item name="android:windowLightNavigationBar">true</item>
-    <item name="android:navigationBarColor">@color/rounded_dialpad_bg_color</item>
-    <item name="android:navigationBarDividerColor">@null</item>
-  </style>
+  <style name="MainActivityTheme" parent="MainActivityThemeBase"/>
+  <style name="MainActivityTheme.Dark" parent="MainActivityThemeBase.Dark"/>
 
-  <style name="MainActivityTheme.Dark" parent="MainActivityThemeBase.Dark">
-    <!-- Used to change the navigation bar color -->
-    <item name="android:windowLightNavigationBar">true</item>
-    <item name="android:navigationBarColor">@color/rounded_dialpad_bg_color</item>
-    <item name="android:navigationBarDividerColor">@null</item>
-  </style>
-
-  <!-- Used as a procy for values-v27/styles.xml -->
   <style name="MainActivityThemeBase" parent="Dialer.ThemeBase.NoActionBar">
     <!-- Required for actionmode/multiselect to render properly. -->
     <!-- TODO(a bug): Check to see if we can remove this after NewVoicemailFragment launches -->
@@ -50,22 +31,13 @@
     <item name="colorPrimaryDark">@color/dialer_theme_color_dark</item>
   </style>
 
-  <style name="MainActivityThemeBase.Dark" parent="Dialer.Dark.ThemeBase.NoActionBar">
-    <!-- Required for actionmode/multiselect to render properly. -->
-    <!-- TODO(a bug): Check to see if we can remove this after NewVoicemailFragment launches -->
-    <item name="actionModeStyle">@style/MainActionModeStyle</item>
-    <item name="actionBarTheme">@style/ThemeOverlay.AppCompat.Dark.ActionBar</item>
-    <item name="dialpad_style">@style/Dialpad.Themed</item>
-  </style>
+  <!-- Both entry points resolve their colors from the active UI mode. -->
+  <style name="MainActivityThemeBase.Dark" parent="MainActivityThemeBase"/>
 
-  <!-- Colors our actionbar in action mode to dialer theme color. -->
   <style name="MainActionModeStyle" parent="@style/Widget.AppCompat.ActionMode">
-    <item name="background">?android:attr/colorPrimary</item>
+    <item name="background">@color/ark_page</item>
     <item name="titleTextStyle">@style/ActionModeTitleTextStyle</item>
   </style>
 
-  <!-- Colors our actionbar text in action mode to dialer white text color. -->
-  <style name="ActionModeTitleTextStyle" parent="@style/TextAppearance.AppCompat.Widget.ActionMode.Title">
-    <item name="android:textColor">?android:attr/textColorPrimary</item>
-  </style>
+  <style name="ActionModeTitleTextStyle" parent="ArkTitle"/>
 </resources>

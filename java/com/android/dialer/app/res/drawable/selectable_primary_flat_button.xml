@@ -20,14 +20,9 @@
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
   <item android:state_enabled="false">
     <shape>
-      <solid android:color="@color/material_grey_300"/>
-      <corners android:radius="28dp"/>
+      <solid android:color="@color/ark_key"/>
+      <corners android:radius="128dp"/>
     </shape>
   </item>
-  <item>
-    <shape>
-      <solid android:color="?android:attr/colorAccent"/>
-      <corners android:radius="28dp"/>
-    </shape>
-  </item>
+  <item android:drawable="@drawable/ark_action_button"/>
 </selector>

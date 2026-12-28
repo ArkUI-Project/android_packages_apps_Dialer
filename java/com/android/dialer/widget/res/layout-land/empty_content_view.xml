@@ -32,7 +32,7 @@
       android:paddingLeft="16dp"
       android:paddingRight="16dp"
       android:gravity="center_horizontal|top"
-      android:textColor="?android:attr/textColorSecondary"
+      style="@style/Dialer.TextAppearance.Secondary"
       android:textSize="@dimen/empty_list_message_text_size"/>
 
   <Button

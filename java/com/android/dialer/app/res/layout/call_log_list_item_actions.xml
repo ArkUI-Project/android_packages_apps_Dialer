@@ -30,17 +30,13 @@
     android:background="@android:color/transparent"
     android:paddingBottom="5dp"/>
 
-  <View
-    android:layout_width="match_parent"
-    android:layout_height="1dp"
-    android:background="@color/dialer_divider_line_color"/>
-
   <LinearLayout
     android:id="@+id/call_action"
     style="@style/CallLogActionStyle">
 
     <ImageView
       style="@style/CallLogActionIconStyle"
+      android:tint="@color/dialer_call_green"
       android:src="@drawable/quantum_ic_call_vd_theme_24"/>
 
     <LinearLayout
@@ -66,6 +62,7 @@
 
     <ImageView
       style="@style/CallLogActionIconStyle"
+      android:tint="@color/dialer_call_green"
       android:src="@drawable/quantum_ic_videocam_vd_white_24"/>
 
     <TextView

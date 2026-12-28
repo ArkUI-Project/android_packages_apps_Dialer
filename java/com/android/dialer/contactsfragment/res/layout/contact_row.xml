@@ -16,9 +16,11 @@
  -->
 <FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="horizontal"
+    style="@style/ArkListRow"
+    android:addStatesFromChildren="true"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/row_height">
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/row_height">
 
   <include layout="@layout/header"/>
 
@@ -28,12 +30,10 @@
       android:layout_width="match_parent"
       android:layout_height="match_parent"
       android:layout_marginStart="@dimen/header_width"
-      android:layout_marginEnd="@dimen/row_end_margin"
       android:paddingTop="@dimen/row_top_bottom_padding"
       android:paddingBottom="@dimen/row_top_bottom_padding"
       android:paddingStart="@dimen/row_start_padding"
-      android:gravity="center_vertical"
-      android:background="?android:attr/selectableItemBackground">
+      android:gravity="center_vertical">
 
     <QuickContactBadge
         android:id="@+id/photo"
@@ -45,7 +45,7 @@
     <com.android.dialer.widget.BidiTextView
         android:id="@+id/contact_name"
         android:layout_width="wrap_content"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
         android:paddingStart="@dimen/text_padding_start"
         android:paddingEnd="@dimen/text_padding_end"
         android:maxLines="1"

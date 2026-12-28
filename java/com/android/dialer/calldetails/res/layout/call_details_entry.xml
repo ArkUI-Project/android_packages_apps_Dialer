@@ -20,6 +20,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
+    android:layout_marginBottom="2dp"
+    android:minHeight="64dp"
+    android:background="@drawable/ark_row"
     android:paddingTop="@dimen/call_entry_padding"
     android:paddingBottom="@dimen/call_entry_bottom_padding">
 
@@ -62,13 +66,16 @@
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:layout_below="@id/call_time"
-      android:paddingStart="@dimen/call_entry_text_left_margin"
+      android:layout_marginHorizontal="@dimen/call_entry_padding"
+      android:paddingStart="16dp"
+      android:paddingEnd="16dp"
       android:paddingTop="8dp"
       android:paddingBottom="8dp"
       android:gravity="center_vertical"
       android:drawablePadding="4dp"
-      android:background="?attr/selectableItemBackground"
+      android:background="@drawable/ark_pill_ripple"
       android:visibility="gone"
+      android:textColor="@color/ark_primary"
       style="@style/Dialer.TextAppearance.Secondary"
       app:drawableStartCompat="@drawable/recording_playback_button" />
 
@@ -77,9 +84,10 @@
       style="@style/Dialer.TextAppearance.Secondary.Ellipsize"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
-      android:layout_marginBottom="@dimen/call_entry_bottom_padding"
-      android:layout_marginStart="@dimen/call_entry_text_left_margin"
-      android:layout_marginEnd="@dimen/call_entry_padding"
+      android:layout_marginHorizontal="@dimen/call_entry_padding"
+      android:paddingHorizontal="16dp"
+      android:paddingVertical="8dp"
+      android:background="@drawable/ark_pill_ripple"
       android:layout_below="@id/play_recordings"
       android:maxLines="2"
       android:visibility="gone"/>

@@ -102,6 +102,12 @@ public final class SearchAdapter extends RecyclerView.Adapter<ViewHolder> {
 
   @Override
   public void onBindViewHolder(ViewHolder holder, int position) {
+    if (!(holder instanceof HeaderViewHolder) && !(holder instanceof LocationPermissionViewHolder)) {
+      int type = holder.getItemViewType();
+      boolean first = position == 0 || getItemViewType(position - 1) != type;
+      boolean last = position == getItemCount() - 1 || getItemViewType(position + 1) != type;
+      holder.itemView.getBackground().setLevel((first ? 1 : 0) | (last ? 2 : 0));
+    }
     if (holder instanceof SearchContactViewHolder) {
       ((SearchContactViewHolder) holder).bind(searchCursorManager.getCursor(position), query);
     } else if (holder instanceof NearbyPlaceViewHolder) {

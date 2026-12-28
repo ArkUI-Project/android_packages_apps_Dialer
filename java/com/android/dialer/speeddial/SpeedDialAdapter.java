@@ -161,6 +161,9 @@ public final class SpeedDialAdapter extends RecyclerView.Adapter<RecyclerView.Vi
         avatarContainer.setAlpha(1);
         break;
       case RowType.SUGGESTION:
+        boolean first = getItemViewType(position - 1) == RowType.SUGGESTION_HEADER;
+        boolean last = position == getItemCount() - 1;
+        holder.itemView.getBackground().setLevel((first ? 1 : 0) | (last ? 2 : 0));
         ((SuggestionViewHolder) holder).bind(context, speedDialUiItems.get(position - 3));
         break;
       case RowType.REMOVE_VIEW:

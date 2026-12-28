@@ -27,6 +27,7 @@
       android:layout_height="wrap_content"
       android:layout_centerVertical="true"
       android:textSize="16sp"
+      android:textColor="@color/ark_primary"
       style="@style/Dialer.TextAppearance.Secondary"/>
 
   <Button
@@ -37,10 +38,11 @@
       android:layout_centerVertical="true"
       android:minHeight="@dimen/dialer_touch_target_min_size"
       android:minWidth="48dp"
-      android:paddingStart="8dp"
-      android:paddingEnd="8dp"
+      android:paddingHorizontal="16dp"
+      android:background="@drawable/ark_action_button"
+      android:stateListAnimator="@null"
       android:text="@string/speed_dial_add_button_text"
-      android:textColor="?android:attr/colorAccent"
+      android:textColor="@color/ark_on_action"
       android:textAllCaps="false"
       style="@style/Widget.AppCompat.Button.Borderless"/>
 </RelativeLayout>

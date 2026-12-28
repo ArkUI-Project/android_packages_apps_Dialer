@@ -29,7 +29,7 @@
       android:layout_height="48dp"
       android:layout_marginStart="8dp"
       android:layout_centerVertical="true"
-      android:background="?attr/selectableItemBackgroundBorderless"
+      android:background="@drawable/ark_header_button"
       android:contentDescription="@string/action_menu_back_from_search"
       android:src="@drawable/quantum_ic_arrow_back_vd_theme_24"
       app:tint="?colorIcon" />
@@ -49,8 +49,9 @@
       android:inputType="textFilter"
       android:maxLines="1"
       android:hint="@string/dialer_hint_find_contact"
-      android:textColor="?android:attr/textColorSecondary"
-      android:textColorHint="?android:attr/textColorHint"
+      android:textColor="@color/ark_text"
+      android:textColorHint="@color/ark_secondary"
+      android:fontFamily="@*android:string/config_bodyFontFamily"
       android:textCursorDrawable="@drawable/custom_cursor"
       android:textSize="16sp"/>
 
@@ -59,9 +60,10 @@
       android:layout_width="48dp"
       android:layout_height="48dp"
       android:layout_alignParentEnd="true"
+      android:layout_marginEnd="8dp"
       android:layout_centerVertical="true"
       android:scaleType="center"
-      android:background="?attr/selectableItemBackgroundBorderless"
+      android:background="@drawable/ark_header_button"
       android:contentDescription="@string/description_clear_search"
       android:src="@drawable/quantum_ic_close_vd_theme_24"
       android:visibility="gone"

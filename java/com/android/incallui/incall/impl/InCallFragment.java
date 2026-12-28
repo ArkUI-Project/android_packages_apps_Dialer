@@ -20,7 +20,6 @@ package com.android.incallui.incall.impl;
 import android.Manifest;
 import android.Manifest.permission;
 import android.annotation.SuppressLint;
-import android.app.Activity;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.graphics.Insets;
@@ -35,7 +34,6 @@ import android.view.View;
 import android.view.View.OnAttachStateChangeListener;
 import android.view.View.OnClickListener;
 import android.view.ViewGroup;
-import android.view.Window;
 import android.view.WindowInsets;
 import android.view.accessibility.AccessibilityEvent;
 import android.widget.ImageView;
@@ -219,9 +217,12 @@ public class InCallFragment extends Fragment
             Insets insets = v.getRootWindowInsets().getInsets(WindowInsets.Type.systemBars());
             int topInset = insets.top;
             int bottomInset = insets.bottom;
-            if (topInset != container.getPaddingTop()) {
+            if (topInset != container.getPaddingTop()
+                || bottomInset != container.getPaddingBottom()
+                || insets.left != container.getPaddingLeft()
+                || insets.right != container.getPaddingRight()) {
               TransitionManager.beginDelayedTransition(((ViewGroup) container.getParent()));
-              container.setPadding(0, topInset, 0, bottomInset);
+              container.setPadding(insets.left, topInset, insets.right, bottomInset);
             }
           }
 
@@ -402,11 +403,6 @@ public class InCallFragment extends Fragment
       // Update the Android Button's state to isShowing.
       inCallButtonGridFragment.onInCallScreenDialpadVisibilityChange(isShowing);
     }
-    Activity activity = getActivity();
-    Window window = activity.getWindow();
-    window.setNavigationBarColor(
-        activity.getColor(
-            isShowing ? android.R.color.background_dark : android.R.color.transparent));
   }
 
   @Override

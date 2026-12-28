@@ -19,11 +19,13 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main_layout"
     android:orientation="vertical"
+    android:background="@color/ark_page"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
   <com.android.dialer.widget.DialerToolbar
       android:id="@+id/toolbar"
+      style="@style/ArkToolbar"
       android:layout_width="match_parent"
       android:layout_height="wrap_content"/>
 
@@ -31,5 +33,6 @@
       android:id="@+id/recycler_view"
       android:layout_width="match_parent"
       android:layout_height="match_parent"
-      android:background="?android:attr/colorBackground"/>
+      android:paddingBottom="16dp"
+      android:clipToPadding="false"/>
 </LinearLayout>

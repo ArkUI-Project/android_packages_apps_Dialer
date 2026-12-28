@@ -139,6 +139,8 @@ final class ContactsAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder
     // it to the previous element and only show the anchored header if the row elements fall into
     // the same sublists.
     boolean showHeader = position == 0 || !header.equals(getHeaderString(position - 1));
+    boolean last = position == getItemCount() - 1 || !header.equals(getHeaderString(position + 1));
+    contactViewHolder.itemView.getBackground().setLevel((showHeader ? 1 : 0) | (last ? 2 : 0));
     contactViewHolder.bind(header, name, contactUri, getContactId(cursor), showHeader);
   }
 

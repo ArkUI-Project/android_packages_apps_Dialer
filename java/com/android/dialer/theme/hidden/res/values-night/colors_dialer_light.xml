@@ -14,11 +14,15 @@
   ~ limitations under the License
   -->
 <resources>
-    <!-- Essential theme colors -->
-    <color name="dialer_theme_color_dark">@color/dialer_background_color</color>
-    <color name="dialer_background_color">@android:color/system_neutral1_900</color>
-    <color name="dialer_background_floating">@android:color/system_neutral1_800</color>
-    <color name="dialer_search_bar_color">@android:color/system_neutral1_800</color>
-    <color name="rounded_dialpad_bg_color">@android:color/system_neutral1_800</color>
-    <color name="dialer_theme_color_light">@android:color/system_accent1_100</color>
+  <color name="ark_page">@android:color/system_surface_container_dark</color>
+  <color name="ark_card">@android:color/system_surface_bright_dark</color>
+  <color name="ark_key">@android:color/system_surface_container_highest_dark</color>
+  <color name="ark_text">@android:color/system_on_surface_dark</color>
+  <color name="ark_secondary">@android:color/system_on_surface_variant_dark</color>
+  <color name="ark_primary">@android:color/system_primary_dark</color>
+  <color name="ark_on_primary">@android:color/system_on_primary_dark</color>
+  <color name="ark_action">@android:color/system_primary_container_dark</color>
+  <color name="ark_on_action">@android:color/system_on_primary_container_dark</color>
+  <color name="ark_selection">@android:color/system_secondary_container_dark</color>
+  <color name="ark_error">@android:color/system_error_dark</color>
 </resources>

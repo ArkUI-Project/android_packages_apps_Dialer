@@ -18,6 +18,7 @@
 <!-- Layout parameters are set programmatically. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
   android:id="@+id/call_log_fragment_root"
+  android:background="@color/ark_page"
   android:layout_width="match_parent"
   android:layout_height="match_parent"
   android:orientation="vertical">
@@ -27,18 +28,20 @@
       android:layout_width="match_parent"
       android:layout_height="@dimen/tab_height"
       android:layout_gravity="start"
-      android:background="?android:attr/colorPrimary"
+      android:background="@color/ark_page"
       android:orientation="horizontal"
       android:visibility="gone">
 
     <ImageView
         android:id="@+id/select_all_view_icon"
-        android:layout_width="wrap_content"
+        android:layout_width="@dimen/tab_height"
         android:layout_height="match_parent"
         android:paddingLeft="@dimen/select_all_icon_padding"
         android:paddingRight="@dimen/select_all_icon_padding"
         android:gravity="center_vertical"
         android:contentDescription="@string/select_all"
+        android:background="@drawable/ark_header_button"
+        android:tint="@color/ark_primary"
         android:src="@drawable/ic_empty_check_mark_white_24dp"/>
     <TextView
         android:id="@+id/select_all_view_text"
@@ -46,9 +49,12 @@
         android:layout_height="match_parent"
         android:paddingStart="@dimen/select_all_text_left_padding"
         android:gravity="center_vertical"
+        android:background="@drawable/ark_pill_ripple"
+        android:paddingEnd="@dimen/select_all_text_left_padding"
         android:text="@string/select_all"
-        android:textAllCaps="true"
-        android:textColor="?android:attr/textColorPrimaryInverse"
+        android:fontFamily="@*android:string/config_bodyFontFamily"
+        android:textAllCaps="false"
+        android:textColor="@color/ark_primary"
         android:textSize="@dimen/select_all_text_size"/>
   </LinearLayout>
 

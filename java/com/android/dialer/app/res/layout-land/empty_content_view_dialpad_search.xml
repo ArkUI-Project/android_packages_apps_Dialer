@@ -41,7 +41,7 @@
       android:paddingLeft="16dp"
       android:paddingRight="16dp"
       android:gravity="center_horizontal|top"
-      style="Dialer.TextAppearance.Primary"/>
+      style="@style/Dialer.TextAppearance.Primary"/>
 
     <TextView
       android:id="@+id/empty_list_view_action"
@@ -53,9 +53,8 @@
       android:paddingBottom="8dp"
       android:paddingLeft="16dp"
       android:paddingRight="16dp"
-      android:background="?android:attr/selectableItemBackground"
       android:clickable="true"
-      android:gravity="center_horizontal"/>
+      android:gravity="center"/>
     <Space
       android:layout_width="match_parent"
       android:layout_height="0dp"

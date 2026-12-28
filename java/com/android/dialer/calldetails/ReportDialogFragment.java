@@ -39,7 +39,6 @@ import com.android.dialer.common.concurrent.DialerExecutorComponent;
 import com.android.dialer.phonenumbercache.CachedNumberLookupService;
 import com.android.dialer.phonenumbercache.CachedNumberLookupService.CachedContactInfo;
 import com.android.dialer.phonenumbercache.PhoneNumberCache;
-import com.android.dialer.theme.base.ThemeComponent;
 
 /** Dialog for reporting an inaccurate caller id information. */
 public class ReportDialogFragment extends DialogFragment {
@@ -77,27 +76,17 @@ public class ReportDialogFragment extends DialogFragment {
 
     lookupContactInfo(number);
 
-    AlertDialog reportDialog =
-        new AlertDialog.Builder(getActivity())
-            .setTitle(R.string.report_caller_id_dialog_title)
-            .setPositiveButton(android.R.string.ok, (dialog, which) -> positiveClick(dialog))
-            .setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.dismiss())
-            .setView(view)
-            .create();
-
-    reportDialog.setOnShowListener(dialog -> onShow(getContext(), reportDialog));
-    return reportDialog;
+    return new AlertDialog.Builder(getActivity())
+        .setTitle(R.string.report_caller_id_dialog_title)
+        .setPositiveButton(android.R.string.ok, (dialog, which) -> positiveClick(dialog))
+        .setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.dismiss())
+        .setView(view)
+        .create();
   }
 
   private void positiveClick(DialogInterface dialog) {
     startReportCallerIdWorker();
     dialog.dismiss();
-  }
-
-  private static void onShow(Context context, AlertDialog dialog) {
-    int buttonTextColor = ThemeComponent.get(context).theme().getColorAccent();
-    dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(buttonTextColor);
-    dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(buttonTextColor);
   }
 
   private void lookupContactInfo(String number) {

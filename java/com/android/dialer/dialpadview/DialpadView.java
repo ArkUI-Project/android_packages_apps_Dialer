@@ -194,16 +194,14 @@ public class DialpadView extends LinearLayout {
         numberContentDescription = spannable;
       }
 
-      final RippleDrawable rippleBackground =
-          (RippleDrawable) getContext().getDrawable(R.drawable.btn_dialpad_key);
+      // Keep the key fill and matching mask inflated by DialpadKeyButtonStyle.
       if (rippleColor != null) {
-        rippleBackground.setColor(rippleColor);
+        ((RippleDrawable) dialpadKey.getBackground().mutate()).setColor(rippleColor);
       }
 
       numberView.setText(numberString);
       numberView.setElegantTextHeight(false);
       dialpadKey.setContentDescription(numberContentDescription);
-      dialpadKey.setBackground(rippleBackground);
 
       TextView primaryLettersView = (TextView) dialpadKey.findViewById(R.id.dialpad_key_letters);
       TextView secondaryLettersView =

@@ -1818,6 +1818,9 @@ public class DialpadFragment extends Fragment
         convertView = inflater.inflate(R.layout.dialpad_chooser_list_item, null);
       }
 
+      convertView
+          .getBackground()
+          .setLevel((position == 0 ? 1 : 0) | (position == getCount() - 1 ? 2 : 0));
       TextView text = convertView.findViewById(R.id.text);
       text.setText(choiceItems[position].text);
 

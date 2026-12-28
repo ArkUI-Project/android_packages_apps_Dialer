@@ -63,6 +63,7 @@
         android:layout_height="13dp"
         android:layout_gravity="center"
         android:src="@drawable/quantum_ic_videocam_vd_white_24"
+        app:tint="@color/ark_on_primary"
         tools:ignore="ContentDescription"/>
 
     <ImageView
@@ -72,6 +73,6 @@
         android:layout_gravity="center"
         android:src="@drawable/quantum_ic_rtt_vd_theme_24"
         tools:ignore="ContentDescription"
-        app:tint="?android:attr/colorBackground" />
+        app:tint="@color/ark_on_primary" />
   </FrameLayout>
 </FrameLayout>

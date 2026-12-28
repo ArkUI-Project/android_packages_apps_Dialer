@@ -24,14 +24,15 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class BaseActivity extends AppCompatActivity {
     public void setupInsets(View rootView) {
-        // Handle window insets for padding adjustments
+        int left = rootView.getPaddingLeft();
+        int right = rootView.getPaddingRight();
         ViewCompat.setOnApplyWindowInsetsListener(rootView, (view, insets) -> {
             Insets systemInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars());
 
             view.setPadding(
-                view.getPaddingLeft(),
+                left + systemInsets.left,
                 systemInsets.top,
-                view.getPaddingRight(),
+                right + systemInsets.right,
                 systemInsets.bottom
             );
             return WindowInsetsCompat.CONSUMED;

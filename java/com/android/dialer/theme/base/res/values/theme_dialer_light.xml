@@ -15,6 +15,8 @@
   ~ limitations under the License
   -->
 <resources>
+  <bool name="ark_light_bars">true</bool>
+
   <!-- Deprecated: ActionBars are clunky and Toolbar (along with Dialer.ThemeBase.NoActionBar)
       should be used in favor-->
   <style name="Dialer.ThemeBase.ActionBar">
@@ -22,14 +24,12 @@
     <item name="actionBarStyle">@style/DialerActionBarBaseStyle</item>
     <item name="actionBarSize">@dimen/action_bar_height</item>
 
-    <!-- Pulled from Theme.AppCompat.Light.DarkActionbar-->
-    <item name="actionBarPopupTheme">@style/ThemeOverlay.AppCompat.Light</item>
+    <item name="actionBarPopupTheme">@null</item>
     <item name="actionBarWidgetTheme">@null</item>
     <item name="actionBarTheme">@style/DialerActionBarBaseTheme</item>
     <item name="listChoiceBackgroundIndicator">@drawable/abc_list_selector_holo_dark</item>
 
     <item name="colorControlHighlight">@color/dialer_ripple_color</item>
-    <item name="android:windowLightStatusBar">true</item>
   </style>
 
   <style name="Dialer.ThemeBase.NoActionBar">
@@ -39,12 +39,32 @@
     <item name="windowNoTitle">true</item>
 
     <item name="colorControlHighlight">@color/dialer_ripple_color</item>
-    <item name="android:windowLightStatusBar">true</item>
   </style>
 
   <!-- Activities and Applications should inherit from one of the themes above. -->
   <style name="Dialer.ThemeBase">
-    <item name="android:forceDarkAllowed">true</item>
+    <item name="android:forceDarkAllowed">false</item>
+    <item name="android:windowBackground">@color/ark_page</item>
+    <item name="android:windowContentOverlay">@null</item>
+    <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    <item name="android:windowLightStatusBar">@bool/ark_light_bars</item>
+    <item name="android:windowLightNavigationBar">@bool/ark_light_bars</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarDividerColor">@android:color/transparent</item>
+    <item name="android:enforceNavigationBarContrast">false</item>
+    <item name="android:enforceStatusBarContrast">false</item>
+    <item name="android:fontFamily">@*android:string/config_bodyFontFamily</item>
+    <item name="android:colorControlHighlight">@color/ark_ripple</item>
+    <item name="android:colorControlNormal">@color/ark_secondary</item>
+    <item name="colorControlNormal">@color/ark_secondary</item>
+    <item name="android:colorControlActivated">@color/ark_primary</item>
+    <item name="toolbarStyle">@style/ArkToolbar</item>
+    <item name="toolbarNavigationButtonStyle">@style/ArkToolbarNavigation</item>
+    <item name="actionOverflowButtonStyle">@style/ArkToolbarOverflow</item>
+    <item name="android:selectableItemBackgroundBorderless">@drawable/ark_icon_ripple</item>
+    <item name="selectableItemBackgroundBorderless">@drawable/ark_icon_ripple</item>
+
     <!-- These values should be used to color all backgrounds. -->
     <item name="android:colorBackground">@color/dialer_background_color</item>
     <item name="android:colorBackgroundFloating">@color/dialer_background_floating</item>
@@ -53,9 +73,9 @@
     <!-- These values should be used to set text color. -->
     <item name="android:textColorPrimary">@color/dialer_primary_text_color</item>
     <item name="android:textColorSecondary">@color/dialer_secondary_text_color</item>
-    <item name="android:textColorPrimaryInverse">@color/google_grey_300</item>
-    <item name="android:textColorSecondaryInverse">@color/google_grey_400</item>
-    <item name="android:textColorHint">@color/google_grey_600</item>
+    <item name="android:textColorPrimaryInverse">@color/ark_on_primary</item>
+    <item name="android:textColorSecondaryInverse">@color/ark_secondary</item>
+    <item name="android:textColorHint">@color/ark_secondary</item>
 
     <!-- These will be automatically used to color most Appcompat/Material widgets. -->
     <item name="android:colorPrimary">@color/dialer_primary_color</item>
@@ -69,8 +89,8 @@
     <item name="colorControlActivated">?android:attr/colorAccent</item>
 
     <!-- Dialer specific attributes. -->
-    <item name="colorIcon">@color/google_grey_700</item>
-    <item name="colorIconSecondary">@color/google_grey_400</item>
+    <item name="colorIcon">@color/ark_secondary</item>
+    <item name="colorIconSecondary">@color/ark_secondary</item>
     <item name="colorTextOnUnthemedDarkBackground">@android:color/system_neutral1_0</item>
     <item name="colorIconOnUnthemedDarkBackground">@android:color/system_neutral1_0</item>
     <item name="colorCallNotificationBackground">@android:color/system_accent2_200</item>
@@ -89,12 +109,52 @@
   <!-- Used to style all Dialer's action bars. Every actionbar is awarded this for free if the parent
      activity's theme extends from Dialer.ThemeBase.ActionBar or doesn't specify a theme. -->
   <style name="DialerActionBarBaseStyle" parent="@style/Widget.AppCompat.Light.ActionBar.Solid.Inverse">
-    <item name="android:background">?android:attr/colorPrimary</item>
-    <item name="background">?android:attr/colorPrimary</item>
+    <item name="android:background">@color/ark_page</item>
+    <item name="background">@color/ark_page</item>
+    <item name="android:elevation">0dp</item>
+    <item name="elevation">0dp</item>
+    <item name="titleTextStyle">@style/ArkTitle</item>
   </style>
-  <style name="DialerActionBarBaseTheme" parent="@style/ThemeOverlay.AppCompat.ActionBar" />
+  <style name="DialerActionBarBaseTheme" parent="@style/ThemeOverlay.AppCompat.ActionBar">
+    <item name="android:textColorPrimary">@color/ark_text</item>
+    <item name="android:textColorSecondary">@color/ark_secondary</item>
+    <item name="colorControlNormal">@color/ark_secondary</item>
+  </style>
+
+  <style name="ArkTitle" parent="TextAppearance.AppCompat.Title">
+    <item name="android:textColor">@color/ark_text</item>
+    <item name="android:textSize">28sp</item>
+    <item name="android:fontFamily">@*android:string/config_headlineFontFamilyMedium</item>
+    <item name="android:textStyle">normal</item>
+  </style>
+
+  <style name="ArkToolbar" parent="Widget.AppCompat.Toolbar">
+    <item name="android:background">@color/ark_page</item>
+    <item name="android:elevation">0dp</item>
+    <item name="android:minHeight">@dimen/action_bar_height</item>
+    <item name="titleTextAppearance">@style/ArkTitle</item>
+    <item name="titleTextColor">@color/ark_text</item>
+    <item name="subtitleTextColor">@color/ark_secondary</item>
+    <item name="maxButtonHeight">48dp</item>
+  </style>
+
+  <style name="ArkToolbarNavigation" parent="Widget.AppCompat.Toolbar.Button.Navigation">
+    <item name="android:background">@drawable/ark_header_button</item>
+    <item name="android:minWidth">48dp</item>
+    <item name="android:tint">@color/ark_secondary</item>
+  </style>
+
+  <style name="ArkToolbarOverflow" parent="Widget.AppCompat.ActionButton.Overflow">
+    <item name="android:background">@drawable/ark_header_button</item>
+    <item name="android:minWidth">48dp</item>
+    <item name="android:tint">@color/ark_secondary</item>
+  </style>
 
   <style name="Dialer.Settings.PreferenceTheme" parent="@style/PreferenceThemeOverlay">
+    <item name="preferenceCategoryTitleTextColor">@color/ark_primary</item>
+    <item name="preferenceStyle">@style/Dialer.Settings.Preference</item>
+    <item name="preferenceScreenStyle">@style/Dialer.Settings.PreferenceScreen</item>
+    <item name="dialogPreferenceStyle">@style/Dialer.Settings.Preference</item>
     <item name="switchPreferenceCompatStyle">@style/Dialer.SwitchPreferenceCompat</item>
   </style>
 

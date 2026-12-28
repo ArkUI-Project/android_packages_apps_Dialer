@@ -61,8 +61,6 @@ public class RttTranscriptActivity extends BaseActivity {
     setContentView(R.layout.activity_rtt_transcript);
     setupInsets(findViewById(R.id.main_layout));
     toolbar = findViewById(R.id.toolbar);
-    toolbar.setBackgroundColor(getColor(R.color.rtt_transcript_primary_color));
-    getWindow().setStatusBarColor(getColor(R.color.rtt_transcript_primary_color_dark));
 
     RecyclerView recyclerView = findViewById(R.id.rtt_recycler_view);
     LinearLayoutManager layoutManager = new LinearLayoutManager(this);

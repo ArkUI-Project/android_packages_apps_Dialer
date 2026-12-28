@@ -15,20 +15,20 @@
   ~ limitations under the License
   -->
 <resources>
-  <style name="CallDetailsActionItemStyle" parent="Dialer.TextAppearance.Secondary.Ellipsize">
+  <style name="CallDetailsActionItemStyle" parent="Dialer.TextAppearance.Primary">
     <item name="android:clickable">true</item>
-    <item name="android:drawablePadding">28dp</item>
+    <item name="android:drawablePadding">16dp</item>
     <item name="android:gravity">center_vertical</item>
-    <item name="android:paddingStart">28dp</item>
-    <item name="android:paddingEnd">28dp</item>
-    <item name="android:paddingTop">16dp</item>
-    <item name="android:paddingBottom">16dp</item>
-    <item name="android:background">?android:attr/selectableItemBackground</item>
+    <item name="android:layout_marginHorizontal">16dp</item>
+    <item name="android:layout_marginTop">2dp</item>
+    <item name="android:minHeight">64dp</item>
+    <item name="android:padding">16dp</item>
+    <item name="android:background">@drawable/ark_row_single</item>
   </style>
 
   <style name="RttTranscriptLink">
     <item name="android:fontFamily">@*android:string/config_headlineFontFamilyMedium</item>
-    <item name="android:textColor">@color/dialer_link_color</item>
+    <item name="android:textColor">@color/ark_primary</item>
     <item name="android:textAllCaps">true</item>
     <item name="textAllCaps">true</item>
   </style>

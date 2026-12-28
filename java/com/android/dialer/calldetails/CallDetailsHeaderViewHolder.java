@@ -30,6 +30,7 @@ import android.widget.QuickContactBadge;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.core.graphics.ColorUtils;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.dialer.R;
@@ -186,9 +187,12 @@ public class CallDetailsHeaderViewHolder extends RecyclerView.ViewHolder
     if (!TextUtils.isEmpty(contact.getSimDetails().getNetwork())) {
       networkView.setVisibility(View.VISIBLE);
       networkView.setText(contact.getSimDetails().getNetwork());
-      if (contact.getSimDetails().getColor() != PhoneAccount.NO_HIGHLIGHT_COLOR) {
-        networkView.setTextColor(contact.getSimDetails().getColor());
+      int color = contact.getSimDetails().getColor();
+      if (color == PhoneAccount.NO_HIGHLIGHT_COLOR
+          || ColorUtils.calculateContrast(color, context.getColor(R.color.ark_card)) < 4.5) {
+        color = context.getColor(R.color.ark_secondary);
       }
+      networkView.setTextColor(color);
     }
 
     setCallbackAction(callbackAction);

@@ -89,7 +89,7 @@
     android:src="@drawable/quantum_ic_mic_off_vd_theme_24"
     android:visibility="gone"
     tools:visibility="visible"
-    app:tint="@android:color/black" />
+    app:tint="@color/ark_secondary" />
 
   <View
     android:id="@+id/videocall_green_screen_background"

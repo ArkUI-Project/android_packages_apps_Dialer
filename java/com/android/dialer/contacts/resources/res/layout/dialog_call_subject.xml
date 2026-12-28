@@ -39,9 +39,9 @@
       android:background="@drawable/dialog_background"
       android:layout_margin="16dp"
       android:clickable="true"
-      android:elevation="16dp"
+      android:elevation="0dp"
       android:orientation="vertical"
-      android:theme="@android:style/Theme.Material.Light.Dialog">
+      android:theme="@style/AlertDialogTheme">
 
       <LinearLayout
         android:layout_width="match_parent"
@@ -128,8 +128,10 @@
 
         <ImageView
           android:id="@+id/history_button"
-          android:layout_width="25dp"
-          android:layout_height="25dp"
+          android:layout_width="48dp"
+          android:layout_height="48dp"
+          android:padding="12dp"
+          android:background="@drawable/ark_header_button"
           android:layout_alignParentStart="true"
           android:layout_centerVertical="true"
           android:src="@drawable/quantum_ic_history_vd_theme_24"
@@ -137,6 +139,10 @@
 
         <TextView
           android:id="@+id/send_and_call_button"
+          android:background="@drawable/ark_pill_ripple"
+          android:minHeight="48dp"
+          android:paddingHorizontal="16dp"
+          android:gravity="center"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
           android:layout_alignParentEnd="true"
@@ -154,8 +160,8 @@
     android:id="@+id/subject_list"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?android:attr/colorBackground"
+    android:background="@color/ark_card"
     android:divider="@null"
-    android:elevation="8dp"/>
+    android:elevation="0dp"/>
 
 </LinearLayout>

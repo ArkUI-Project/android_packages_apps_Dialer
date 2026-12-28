@@ -690,6 +690,21 @@ public class CallLogAdapter extends GroupingListAdapter
       views.callLogEntryView.setVisibility(View.VISIBLE);
       // dayGroupHeader will be restored after loadAndRender() if it is needed.
     }
+    // Round only the exposed edges of each day group. One row may span several calls.
+    int day = getDayGroup(views.rowId);
+    boolean first = details.previousGroup != day;
+    boolean last = true;
+    int start = c.getPosition();
+    for (int next = start + groupSize; c.moveToPosition(next); next++) {
+      long id = c.getLong(CallLogQuery.ID);
+      if (!hiddenRowIds.contains(id)) {
+        last = day != getDayGroup(id);
+        break;
+      }
+    }
+    c.moveToPosition(start);
+    views.callLogEntryView.getChildAt(0).getBackground().setLevel((first ? 1 : 0) | (last ? 2 : 0));
+
     if (currentlyExpandedRowId == views.rowId) {
       views.inflateActionViewStub();
     }

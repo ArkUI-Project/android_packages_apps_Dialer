@@ -20,7 +20,10 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginHorizontal="16dp"
     android:layout_marginTop="@dimen/call_details_top_margin"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/ark_row_single"
     android:paddingTop="@dimen/contact_container_padding_top_start"
     android:paddingBottom="@dimen/contact_container_padding_bottom_end"
     android:paddingStart="@dimen/contact_container_padding_top_start"
@@ -33,6 +36,7 @@
       android:layout_width="@dimen/call_details_contact_photo_size"
       android:layout_height="@dimen/call_details_contact_photo_size"
       android:padding="@dimen/call_details_contact_photo_padding"
+      android:background="@drawable/ark_icon_ripple"
       android:focusable="true"
       android:forceDarkAllowed="false" />
 
@@ -77,11 +81,11 @@
       android:layout_width="@dimen/call_back_button_size"
       android:layout_height="@dimen/call_back_button_size"
       android:layout_alignParentEnd="true"
-      android:background="?android:attr/selectableItemBackgroundBorderless"
+      android:background="@drawable/ark_call_button"
       android:contentDescription="@string/call"
       android:scaleType="center"
       android:src="@drawable/quantum_ic_call_vd_theme_24"
-      app:tint="?colorIcon" />
+      app:tint="@color/dialer_call_icon_color" />
 
 
   <RelativeLayout
@@ -89,7 +93,7 @@
       android:layout_width="match_parent"
       android:layout_height="@dimen/ad_container_height"
       android:layout_below="@+id/contact_information"
-      android:background="?android:attr/selectableItemBackground"
+      android:background="@drawable/ark_pill_ripple"
       android:gravity="center_vertical">
 
     <ImageView

@@ -62,6 +62,8 @@ final class CallDetailsFooterViewHolder extends RecyclerView.ViewHolder implemen
 
   public void setPhoneNumber(String number) {
     this.number = number;
+    delete.setBackgroundResource(
+        TextUtils.isEmpty(number) ? R.drawable.ark_row_single : R.drawable.ark_row_last);
     if (TextUtils.isEmpty(number)) {
       copy.setVisibility(View.GONE);
       edit.setVisibility(View.GONE);

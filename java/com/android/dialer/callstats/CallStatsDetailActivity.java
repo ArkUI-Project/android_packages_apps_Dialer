@@ -219,6 +219,8 @@ public class CallStatsDetailActivity extends BaseActivity implements
 
     mCallButton.setVisibility(canPlaceCallsTo ? View.VISIBLE : View.GONE);
     mCopyButton.setVisibility(canPlaceCallsTo ? View.VISIBLE : View.GONE);
+    mCopyButton.setBackgroundResource(
+        hasEditNumberBeforeCallOption ? R.drawable.ark_row_first : R.drawable.ark_row_single);
     mEditNumberButton.setVisibility(hasEditNumberBeforeCallOption ? View.VISIBLE : View.GONE);
     mSeparator.setVisibility(canPlaceCallsTo || hasEditNumberBeforeCallOption
         ? View.VISIBLE : View.GONE);
